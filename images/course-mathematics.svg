@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="math-title math-desc">
+  <title id="math-title">Mathematics</title>
+  <desc id="math-desc">A pi symbol on a flashcard with a ruler, triangle, and circle.</desc>
+  <g stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 32 292 128 188 128Z" fill="#7B6CF6"/>
+    <circle cx="62" cy="158" r="30" fill="#E8635A"/>
+    <g transform="rotate(-5 160 100)">
+      <rect x="94" y="28" width="132" height="126" rx="16" fill="#FFFFFF"/>
+      <text x="160" y="116" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="78" font-weight="800" fill="#111111" stroke="none">π</text>
+    </g>
+    <g transform="rotate(-3 160 190)">
+      <rect x="56" y="176" width="208" height="30" rx="9" fill="#FFE566"/>
+      <path d="M82 176v11M104 176v17M126 176v11M148 176v17M170 176v11M192 176v17M214 176v11M236 176v17" fill="none" stroke-width="4"/>
+    </g>
+    <path d="M50 34 54 50 70 54 54 58 50 74 46 58 30 54 46 50Z" fill="#4ECDC4"/>
+    <path d="M268 156v28M254 170h28" fill="none"/>
+  </g>
+</svg>

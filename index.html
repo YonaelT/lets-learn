@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafadf">
+  <title>Home | Let's Learn</title>
+
+  <!-- Local Bootstrap 5.3.9 -->
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+  <!-- DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Shared project styles (loaded after Bootstrap) -->
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/echo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg site-navbar" aria-label="Main navigation">
+        <a class="navbar-brand brand-neo" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5Z"></path>
+              <path d="M12 6.5v13"></path>
+            </svg>
+          </span>
+          <span>Let's Learn</span>
+        </a>
+
+        <button class="navbar-toggler nav-toggle-neo" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="courses.html">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn-neo btn-neo-coral nav-cta" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center gy-4 gy-lg-5">
+          <div class="col-lg-6">
+            <div class="hero-copy">
+              <span class="pill-neo pill-neo-yellow hero-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                  <path d="M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z"></path>
+                </svg>
+                Your community learning hub
+              </span>
+
+              <h1 id="hero-title" class="hero-title">
+                Learning is better when we <span class="hero-title__highlight">learn together.</span>
+              </h1>
+
+              <p class="hero-text">
+                Let's Learn brings essential school subjects and hands-on learning
+                opportunities together — so curious minds can explore, connect, and grow.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn-neo" href="courses.html">
+                  Explore courses
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                  </svg>
+                </a>
+                <a class="btn-neo btn-neo-coral" href="register.html">
+                  Save my spot
+                  <svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                    <path d="M12 1.8 14.6 9.4 22.2 12 14.6 14.6 12 22.2 9.4 14.6 1.8 12 9.4 9.4Z"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <p class="hero-note">
+                <span class="hero-note__dot" aria-hidden="true"></span>
+                Free to explore · Everyone belongs
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <figure class="hero-visual">
+              <div class="subject-board">
+                <div class="subject-board__top">
+                  <span class="pill-neo pill-neo-yellow">Five subjects</span>
+                  <span class="subject-board__note">A little of everything</span>
+                </div>
+
+                <div class="subject-orbit">
+                  <span class="subject-orbit__ring" aria-hidden="true"></span>
+
+                  <div class="subject-orbit__core" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M3.5 5.5c3.2-.8 6 .1 8.5 2.3 2.5-2.2 5.3-3.1 8.5-2.3v12c-3.2-.8-6 .1-8.5 2.3-2.5-2.2-5.3-3.1-8.5-2.3Z"></path>
+                      <path d="M12 7.8v12"></path>
+                    </svg>
+                    <span>Learn</span>
+                  </div>
+
+                  <ul class="subject-list" aria-label="Subjects we explore">
+                    <li class="subject-item subject-item--math">
+                      <a class="subject-item__link" href="courses.html#mathematics">
+                        <span class="subject-item__body">
+                          <span class="subject-item__icon subject-item__icon--math" aria-hidden="true">π</span>
+                          <span class="subject-item__name">Mathematics</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="subject-item subject-item--physics">
+                      <a class="subject-item__link" href="courses.html#physics">
+                        <span class="subject-item__body">
+                          <span class="subject-item__icon subject-item__icon--physics" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                              <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+                              <ellipse cx="12" cy="12" rx="9.5" ry="4.2"></ellipse>
+                              <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)"></ellipse>
+                              <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(120 12 12)"></ellipse>
+                            </svg>
+                          </span>
+                          <span class="subject-item__name">Physics</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="subject-item subject-item--chemistry">
+                      <a class="subject-item__link" href="courses.html#chemistry">
+                        <span class="subject-item__body">
+                          <span class="subject-item__icon subject-item__icon--chemistry" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                              <path d="M9 3h6"></path>
+                              <path d="M10 3v6.4l-4.8 7.7A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.9L14 9.4V3"></path>
+                              <path d="M7.8 15h8.4"></path>
+                            </svg>
+                          </span>
+                          <span class="subject-item__name">Chemistry</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="subject-item subject-item--biology">
+                      <a class="subject-item__link" href="courses.html#biology">
+                        <span class="subject-item__body">
+                          <span class="subject-item__icon subject-item__icon--biology" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                              <path d="M20 4C10.5 4 4 8.5 4 15a5 5 0 0 0 5 5c6.5 0 11-6.5 11-16Z"></path>
+                              <path d="M4.5 19.5C8 15 12 12 17 10"></path>
+                            </svg>
+                          </span>
+                          <span class="subject-item__name">Biology</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="subject-item subject-item--technology">
+                      <a class="subject-item__link" href="courses.html#technology">
+                        <span class="subject-item__body">
+                          <span class="subject-item__icon subject-item__icon--technology" aria-hidden="true">&lt;/&gt;</span>
+                          <span class="subject-item__name">Technology</span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+
+                  <svg class="subject-board__star" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+                    <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <figcaption class="visually-hidden">
+                A playful orbit showing five subjects: Mathematics, Physics,
+                Chemistry, Biology, and Technology.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured courses -->
+    <section class="featured-courses" aria-labelledby="featured-title">
+      <svg class="featured-deco featured-deco--star" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#FFE566" stroke="#111111" stroke-width="2"></path>
+      </svg>
+
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-teal section-kicker">Featured courses</span>
+            <h2 id="featured-title" class="section-title">
+              Find your next <span class="section-title__highlight">favorite subject.</span>
+            </h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Five friendly courses with small groups, hands-on projects, and
+              plenty of room to ask questions. Pick a subject and start exploring.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center course-grid">
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive course-card">
+              <div class="course-card__media course-card__media--math">
+                <img class="course-card__image" src="images/course-mathematics.svg"
+                     alt="A pi symbol on a flashcard with a ruler, triangle, and circle."
+                     width="320" height="220" loading="lazy" decoding="async">
+              </div>
+              <div class="course-card__body">
+                <h3><a class="stretched-link" href="courses.html#mathematics">Mathematics</a></h3>
+                <p class="course-card__text">
+                  Build confidence with numbers, shapes, and logical thinking — one step at a time.
+                </p>
+                <div class="course-card__footer">
+                  <span class="badge badge-neo">8 weeks</span>
+                  <span class="course-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive course-card">
+              <div class="course-card__media course-card__media--physics">
+                <img class="course-card__image" src="images/course-physics.svg"
+                     alt="An atom with orbiting electrons and a small apple."
+                     width="320" height="220" loading="lazy" decoding="async">
+              </div>
+              <div class="course-card__body">
+                <h3><a class="stretched-link" href="courses.html#physics">Physics</a></h3>
+                <p class="course-card__text">
+                  Explore motion, energy, and the forces that make the universe tick.
+                </p>
+                <div class="course-card__footer">
+                  <span class="badge badge-neo">8 weeks</span>
+                  <span class="course-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive course-card">
+              <div class="course-card__media course-card__media--chemistry">
+                <img class="course-card__image" src="images/course-chemistry.svg"
+                     alt="A bubbling chemistry flask, test tube, and molecule."
+                     width="320" height="220" loading="lazy" decoding="async">
+              </div>
+              <div class="course-card__body">
+                <h3><a class="stretched-link" href="courses.html#chemistry">Chemistry</a></h3>
+                <p class="course-card__text">
+                  Get hands-on with matter, reactions, and the science behind everyday things.
+                </p>
+                <div class="course-card__footer">
+                  <span class="badge badge-neo">7 weeks</span>
+                  <span class="course-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive course-card">
+              <div class="course-card__media course-card__media--biology">
+                <img class="course-card__image" src="images/course-biology.svg"
+                     alt="A leaf with veins, a cell, and a small sprout."
+                     width="320" height="220" loading="lazy" decoding="async">
+              </div>
+              <div class="course-card__body">
+                <h3><a class="stretched-link" href="courses.html#biology">Biology</a></h3>
+                <p class="course-card__text">
+                  Discover how living things work, from tiny cells to whole ecosystems.
+                </p>
+                <div class="course-card__footer">
+                  <span class="badge badge-neo">7 weeks</span>
+                  <span class="course-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive course-card">
+              <div class="course-card__media course-card__media--technology">
+                <img class="course-card__image" src="images/course-technology.svg"
+                     alt="A laptop showing code brackets, with a cursor and a gear."
+                     width="320" height="220" loading="lazy" decoding="async">
+              </div>
+              <div class="course-card__body">
+                <h3><a class="stretched-link" href="courses.html#technology">Technology</a></h3>
+                <p class="course-card__text">
+                  Learn to think like a maker and bring ideas to life with code.
+                </p>
+                <div class="course-card__footer">
+                  <span class="badge badge-neo">6 weeks</span>
+                  <span class="course-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-cta">
+          <a class="btn-neo btn-neo-teal" href="courses.html">
+            Browse the course catalog
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming events -->
+    <section class="upcoming-events" aria-labelledby="upcoming-events-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-pink section-kicker">Events calendar</span>
+            <h2 id="upcoming-events-title" class="section-title">
+              Upcoming <span class="section-title__highlight">events.</span>
+            </h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Three sample events from our calendar — friendly chances to try
+              something new and learn alongside others.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center upcoming-events-grid">
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--yellow">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"></path>
+                    <path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11"></path>
+                    <path d="M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11"></path>
+                    <path d="M12 13v7"></path>
+                    <path d="M8.5 20h7"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">STEM</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-02-19">Friday, February 19, 2027</time>
+              </p>
+              <h3 class="event-card__title">Mathematics Challenge</h3>
+              <p class="event-card__text">
+                Puzzle through number games, logic rounds, and team challenges
+                that make math feel like play.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--coral">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M9 3h6"></path>
+                    <path d="M10 3v6.2l-4.7 7.6A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2-3.2L14 9.2V3"></path>
+                    <path d="M7.7 15h8.6"></path>
+                    <path d="M9.5 17.5h.01"></path>
+                    <path d="M13.5 17.5h.01"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">STEM</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-03-06">Saturday, March 6, 2027</time>
+              </p>
+              <h3 class="event-card__title">Science Exhibition</h3>
+              <p class="event-card__text">
+                Explore hands-on demos and mini experiments, then ask questions
+                and try a few investigations yourself.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--purple">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="m8 8-4 4 4 4"></path>
+                    <path d="m16 8 4 4-4 4"></path>
+                    <path d="m13.5 5-3 14"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">Technology</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-03-20">Saturday, March 20, 2027</time>
+              </p>
+              <h3 class="event-card__title">Coding Workshop</h3>
+              <p class="event-card__text">
+                Build a tiny interactive project from scratch while learning the
+                basics of code and creative problem-solving.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-cta">
+          <a class="btn-neo btn-neo-teal" href="events.html">
+            Explore Upcoming Events
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Group leaders marquee -->
+  <section class="group-marquee" aria-label="Group leaders">
+    <div class="group-marquee__track">
+      <ul class="group-marquee__list">
+        <li class="group-marquee__item">Yonael Tsegaye</li>
+        <li class="group-marquee__item">Eyoel Workayehu</li>
+        <li class="group-marquee__item">Mikiyas Neguse</li>
+        <li class="group-marquee__item">Yabsra Admasu</li>
+        <li class="group-marquee__item">Sumeya Saeed</li>
+        <li class="group-marquee__item">Helen Yilma</li>
+        <li class="group-marquee__item">Dawit Getachew</li>
+        <li class="group-marquee__item">Kidus Tsegaye</li>
+        <li class="group-marquee__item">Natnael Getachew</li>
+      </ul>
+      <!-- Duplicate sequence for the seamless loop; hidden from assistive tech -->
+      <ul class="group-marquee__list" aria-hidden="true">
+        <li class="group-marquee__item">Yonael Tsegaye</li>
+        <li class="group-marquee__item">Eyoel Workayehu</li>
+        <li class="group-marquee__item">Mikiyas Neguse</li>
+        <li class="group-marquee__item">Yabsra Admasu</li>
+        <li class="group-marquee__item">Sumeya Saeed</li>
+        <li class="group-marquee__item">Helen Yilma</li>
+        <li class="group-marquee__item">Dawit Getachew</li>
+        <li class="group-marquee__item">Kidus Tsegaye</li>
+        <li class="group-marquee__item">Natnael Getachew</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Local Bootstrap bundle (includes Popper) -->
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/chatbot-data.js"></script>
+  <script src="js/echo-engine.js"></script>
+  <script src="js/echo-ui.js"></script>
+</body>
+</html>

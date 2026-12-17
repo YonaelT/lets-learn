@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafadf">
+  <title>Courses | Let's Learn</title>
+
+  <!-- Local Bootstrap 5.3.9 -->
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+  <!-- DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Shared project styles (loaded after Bootstrap) -->
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/echo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg site-navbar" aria-label="Main navigation">
+        <a class="navbar-brand brand-neo" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5Z"></path>
+              <path d="M12 6.5v13"></path>
+            </svg>
+          </span>
+          <span>Let's Learn</span>
+        </a>
+
+        <button class="navbar-toggler nav-toggle-neo" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo active" aria-current="page" href="courses.html">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn-neo btn-neo-coral nav-cta" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="courses-page" aria-labelledby="courses-title">
+      <svg class="courses-deco courses-deco--star" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#FFE566" stroke="#111111" stroke-width="2"></path>
+      </svg>
+      <svg class="courses-deco courses-deco--spark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#C4B5FD" stroke="#111111" stroke-width="2"></path>
+      </svg>
+
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-teal section-kicker">Course catalog</span>
+            <h1 id="courses-title" class="section-title">
+              Explore our <span class="section-title__highlight">courses.</span>
+            </h1>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Five subjects, plenty to discover. Open any subject to see the topics
+              you can explore, then follow the one that sparks your curiosity.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-8">
+            <div class="accordion accordion-neo" id="subjectAccordion">
+              <div class="accordion-item subject-accordion__item subject-accordion__item--math" id="mathematics">
+                <h2 class="accordion-header" id="mathematics-heading">
+                  <button class="accordion-button collapsed subject-accordion__button" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#mathematics-topics"
+                          aria-expanded="false" aria-controls="mathematics-topics">
+                    <span class="subject-accordion__icon" aria-hidden="true">π</span>
+                    <span class="subject-accordion__label">
+                      <span class="subject-accordion__name">Mathematics</span>
+                      <span class="subject-accordion__meta">5 topics</span>
+                    </span>
+                    <span class="subject-accordion__toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </h2>
+                <div id="mathematics-topics" class="accordion-collapse collapse"
+                     role="region" aria-labelledby="mathematics-heading" data-bs-parent="#subjectAccordion">
+                  <div class="accordion-body subject-accordion__body">
+                    <ul class="topic-list">
+                      <li class="topic-list__item">Algebra</li>
+                      <li class="topic-list__item">Geometry</li>
+                      <li class="topic-list__item">Calculus</li>
+                      <li class="topic-list__item">Trigonometry</li>
+                      <li class="topic-list__item">Statistics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item subject-accordion__item subject-accordion__item--physics" id="physics">
+                <h2 class="accordion-header" id="physics-heading">
+                  <button class="accordion-button collapsed subject-accordion__button" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#physics-topics"
+                          aria-expanded="false" aria-controls="physics-topics">
+                    <span class="subject-accordion__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"></circle>
+                        <ellipse cx="12" cy="12" rx="9.5" ry="4.2"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(60 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(120 12 12)"></ellipse>
+                      </svg>
+                    </span>
+                    <span class="subject-accordion__label">
+                      <span class="subject-accordion__name">Physics</span>
+                      <span class="subject-accordion__meta">5 topics</span>
+                    </span>
+                    <span class="subject-accordion__toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </h2>
+                <div id="physics-topics" class="accordion-collapse collapse"
+                     role="region" aria-labelledby="physics-heading" data-bs-parent="#subjectAccordion">
+                  <div class="accordion-body subject-accordion__body">
+                    <ul class="topic-list">
+                      <li class="topic-list__item">Mechanics</li>
+                      <li class="topic-list__item">Waves and Sound</li>
+                      <li class="topic-list__item">Electricity and Magnetism</li>
+                      <li class="topic-list__item">Optics</li>
+                      <li class="topic-list__item">Thermal Physics</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item subject-accordion__item subject-accordion__item--chemistry" id="chemistry">
+                <h2 class="accordion-header" id="chemistry-heading">
+                  <button class="accordion-button collapsed subject-accordion__button" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#chemistry-topics"
+                          aria-expanded="false" aria-controls="chemistry-topics">
+                    <span class="subject-accordion__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M9 3h6"></path>
+                        <path d="M10 3v6.4l-4.8 7.7A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.9L14 9.4V3"></path>
+                        <path d="M7.8 15h8.4"></path>
+                      </svg>
+                    </span>
+                    <span class="subject-accordion__label">
+                      <span class="subject-accordion__name">Chemistry</span>
+                      <span class="subject-accordion__meta">6 topics</span>
+                    </span>
+                    <span class="subject-accordion__toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </h2>
+                <div id="chemistry-topics" class="accordion-collapse collapse"
+                     role="region" aria-labelledby="chemistry-heading" data-bs-parent="#subjectAccordion">
+                  <div class="accordion-body subject-accordion__body">
+                    <ul class="topic-list">
+                      <li class="topic-list__item">Atomic Structure</li>
+                      <li class="topic-list__item">Periodic Table</li>
+                      <li class="topic-list__item">Chemical Bonding</li>
+                      <li class="topic-list__item">Chemical Reactions</li>
+                      <li class="topic-list__item">Acids and Bases</li>
+                      <li class="topic-list__item">Organic Chemistry</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item subject-accordion__item subject-accordion__item--biology" id="biology">
+                <h2 class="accordion-header" id="biology-heading">
+                  <button class="accordion-button collapsed subject-accordion__button" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#biology-topics"
+                          aria-expanded="false" aria-controls="biology-topics">
+                    <span class="subject-accordion__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M20 4C10.5 4 4 8.5 4 15a5 5 0 0 0 5 5c6.5 0 11-6.5 11-16Z"></path>
+                        <path d="M4.5 19.5C8 15 12 12 17 10"></path>
+                      </svg>
+                    </span>
+                    <span class="subject-accordion__label">
+                      <span class="subject-accordion__name">Biology</span>
+                      <span class="subject-accordion__meta">6 topics</span>
+                    </span>
+                    <span class="subject-accordion__toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </h2>
+                <div id="biology-topics" class="accordion-collapse collapse"
+                     role="region" aria-labelledby="biology-heading" data-bs-parent="#subjectAccordion">
+                  <div class="accordion-body subject-accordion__body">
+                    <ul class="topic-list">
+                      <li class="topic-list__item">Cell Biology</li>
+                      <li class="topic-list__item">Genetics</li>
+                      <li class="topic-list__item">Human Anatomy</li>
+                      <li class="topic-list__item">Ecology</li>
+                      <li class="topic-list__item">Evolution</li>
+                      <li class="topic-list__item">Microbiology</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item subject-accordion__item subject-accordion__item--technology" id="technology">
+                <h2 class="accordion-header" id="technology-heading">
+                  <button class="accordion-button collapsed subject-accordion__button" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#technology-topics"
+                          aria-expanded="false" aria-controls="technology-topics">
+                    <span class="subject-accordion__icon" aria-hidden="true">&lt;/&gt;</span>
+                    <span class="subject-accordion__label">
+                      <span class="subject-accordion__name">Technology</span>
+                      <span class="subject-accordion__meta">6 topics</span>
+                    </span>
+                    <span class="subject-accordion__toggle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                </h2>
+                <div id="technology-topics" class="accordion-collapse collapse"
+                     role="region" aria-labelledby="technology-heading" data-bs-parent="#subjectAccordion">
+                  <div class="accordion-body subject-accordion__body">
+                    <ul class="topic-list">
+                      <li class="topic-list__item">Computer Fundamentals</li>
+                      <li class="topic-list__item">Programming</li>
+                      <li class="topic-list__item">Web Development</li>
+                      <li class="topic-list__item">Digital Literacy</li>
+                      <li class="topic-list__item">Robotics</li>
+                      <li class="topic-list__item">Artificial Intelligence</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="courses-note">
+              <span class="courses-note__icon" aria-hidden="true">i</span>
+              <span>These topic lists are a general starting point, not an official syllabus.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section courses-resources" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading courses-section__heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-yellow section-kicker">Featured learning resources</span>
+            <h2 id="resources-title" class="section-title courses-section__title">
+              Explore free <span class="section-title__highlight section-title__highlight--yellow">learning resources.</span>
+            </h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Four trusted, free resources from Khan Academy and PhET to try
+              alongside our courses. Each link opens in a new tab.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 resource-grid">
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo card-neo-interactive resource-card resource-card--math"
+                     aria-labelledby="resource-algebra-title">
+              <div class="resource-card__top">
+                <span class="pill-neo resource-card__subject">Mathematics</span>
+                <span class="badge-neo resource-level resource-level--beginner">Beginner</span>
+              </div>
+              <p class="resource-card__source">Khan Academy</p>
+              <h3 id="resource-algebra-title" class="resource-card__title">Algebra Basics</h3>
+              <p id="resource-algebra-desc" class="resource-card__text">
+                Build a foundation in algebra with short lessons, worked examples,
+                and practice on expressions, equations, and graphs.
+              </p>
+              <a class="btn-neo resource-card__link"
+                 href="https://www.khanacademy.org/math/algebra-basics"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-describedby="resource-algebra-desc">
+                <span>Explore Resource<span class="visually-hidden">: Algebra Basics on Khan Academy (opens in a new tab)</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M14 5h5v5"></path>
+                  <path d="M19 5 10 14"></path>
+                  <path d="M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"></path>
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo card-neo-interactive resource-card resource-card--physics"
+                     aria-labelledby="resource-energy-title">
+              <div class="resource-card__top">
+                <span class="pill-neo resource-card__subject">Physics</span>
+                <span class="badge-neo resource-level resource-level--intermediate">Intermediate</span>
+              </div>
+              <p class="resource-card__source">PhET Interactive Simulations</p>
+              <h3 id="resource-energy-title" class="resource-card__title">Energy Skate Park</h3>
+              <p id="resource-energy-desc" class="resource-card__text">
+                Build tracks and ramps for a skateboarder, then watch kinetic,
+                potential, and thermal energy change as the skater moves.
+              </p>
+              <a class="btn-neo resource-card__link"
+                 href="https://phet.colorado.edu/en/simulations/energy-skate-park"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-describedby="resource-energy-desc">
+                <span>Explore Resource<span class="visually-hidden">: Energy Skate Park on PhET Interactive Simulations (opens in a new tab)</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M14 5h5v5"></path>
+                  <path d="M19 5 10 14"></path>
+                  <path d="M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"></path>
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo card-neo-interactive resource-card resource-card--chemistry"
+                     aria-labelledby="resource-atom-title">
+              <div class="resource-card__top">
+                <span class="pill-neo resource-card__subject">Chemistry</span>
+                <span class="badge-neo resource-level resource-level--beginner">Beginner</span>
+              </div>
+              <p class="resource-card__source">PhET Interactive Simulations</p>
+              <h3 id="resource-atom-title" class="resource-card__title">Build an Atom</h3>
+              <p id="resource-atom-desc" class="resource-card__text">
+                Add protons, neutrons, and electrons to see how an element's
+                identity, charge, and mass change, then test your ideas with a game.
+              </p>
+              <a class="btn-neo resource-card__link"
+                 href="https://phet.colorado.edu/en/simulations/build-an-atom"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-describedby="resource-atom-desc">
+                <span>Explore Resource<span class="visually-hidden">: Build an Atom on PhET Interactive Simulations (opens in a new tab)</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M14 5h5v5"></path>
+                  <path d="M19 5 10 14"></path>
+                  <path d="M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"></path>
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo card-neo-interactive resource-card resource-card--technology"
+                     aria-labelledby="resource-js-title">
+              <div class="resource-card__top">
+                <span class="pill-neo resource-card__subject">Technology</span>
+                <span class="badge-neo resource-level resource-level--beginner">Beginner</span>
+              </div>
+              <p class="resource-card__source">Khan Academy</p>
+              <h3 id="resource-js-title" class="resource-card__title">Intro to JS: Drawing &amp; Animation</h3>
+              <p id="resource-js-desc" class="resource-card__text">
+                Start programming with JavaScript by drawing shapes, animating
+                characters, and responding to mouse events.
+              </p>
+              <a class="btn-neo resource-card__link"
+                 href="https://www.khanacademy.org/computing/computer-programming/programming"
+                 target="_blank" rel="noopener noreferrer"
+                 aria-describedby="resource-js-desc">
+                <span>Explore Resource<span class="visually-hidden">: Intro to JS: Drawing &amp; Animation on Khan Academy (opens in a new tab)</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M14 5h5v5"></path>
+                  <path d="M19 5 10 14"></path>
+                  <path d="M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"></path>
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section knowledge-check" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading courses-section__heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-pink section-kicker">Quick knowledge check</span>
+            <h2 id="quiz-title" class="section-title courses-section__title">
+              Try a quick <span class="section-title__highlight">knowledge check.</span>
+            </h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Five quick questions, one from each subject. Pick an answer to see
+              instant feedback, then move on when you are ready.
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-8">
+            <div class="quiz-card" id="knowledgeCheck" aria-labelledby="quiz-card-title">
+              <div class="quiz-card__top">
+                <span class="pill-neo pill-neo-lavender quiz-card__label" id="quiz-card-title">Quick quiz</span>
+                <span class="quiz-progress" id="quizProgress" aria-live="polite">Question 1 of 5</span>
+              </div>
+              <div class="quiz-meter" id="quizMeter" role="progressbar"
+                   aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"
+                   aria-labelledby="quizProgress">
+                <span class="quiz-meter__fill" id="quizMeterFill"></span>
+              </div>
+
+              <div class="quiz-play" id="quizPlay">
+                <span class="pill-neo quiz-subject" id="quizSubject">Mathematics</span>
+                <h3 class="quiz-question" id="quizQuestion" tabindex="-1"></h3>
+                <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+                <div class="quiz-feedback" id="quizFeedback" role="status"
+                     aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+                <div class="quiz-actions" id="quizActions"></div>
+              </div>
+
+              <div class="quiz-results" id="quizResults" hidden>
+                <h3 class="quiz-results__title" id="quizResultsTitle" tabindex="-1">Quiz complete</h3>
+                <p class="quiz-results__score" id="quizResultsScore"></p>
+                <p class="quiz-results__message" id="quizResultsMessage"></p>
+                <button class="btn-neo btn-neo-yellow quiz-restart" id="quizRestart" type="button">Restart Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section study-tips" aria-labelledby="study-tips-title">
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading courses-section__heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-teal section-kicker">Study tips</span>
+            <h2 id="study-tips-title" class="section-title courses-section__title">
+              Small habits, <span class="section-title__highlight section-title__highlight--lavender">bigger progress.</span>
+            </h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Four practical habits to try the next time you sit down to study.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 study-tips-grid">
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo study-tip">
+              <span class="study-tip__number study-tip__number--yellow" aria-hidden="true">1</span>
+              <h3>Break topics into smaller parts</h3>
+              <p>Split a tricky topic into short, manageable pieces and focus on one piece at a time.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo study-tip">
+              <span class="study-tip__number study-tip__number--teal" aria-hidden="true">2</span>
+              <h3>Practice instead of only rereading</h3>
+              <p>Try problems, examples, or quick recall questions to check what you actually remember.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo study-tip">
+              <span class="study-tip__number study-tip__number--pink" aria-hidden="true">3</span>
+              <h3>Review topics regularly</h3>
+              <p>Revisit what you learned after a day, then a week, to keep ideas fresh in your memory.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <article class="card-neo study-tip">
+              <span class="study-tip__number study-tip__number--lavender" aria-hidden="true">4</span>
+              <h3>Explain concepts in your own words</h3>
+              <p>Teach a concept aloud or write a short summary as if you were explaining it to a friend.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Local Bootstrap bundle (includes Popper) -->
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/chatbot-data.js"></script>
+  <script src="js/echo-engine.js"></script>
+  <script src="js/echo-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECHO engine tests</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #fafadf;
+      color: #111;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    .summary {
+      display: inline-block;
+      margin: 8px 0 16px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 2px solid #111;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 #111;
+      font-weight: 700;
+    }
+    .summary.pass { background: #d8f5e3; }
+    .summary.fail { background: #ffd6d1; }
+    .intro { max-width: 70ch; }
+    table {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: collapse;
+      background: #fff;
+      border: 2px solid #111;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #111;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #ffe566; }
+    .status-pass { color: #0b6b33; font-weight: 700; }
+    .status-fail { color: #a51d10; font-weight: 700; }
+    .failures { margin: 0; padding-left: 18px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <h1>ECHO engine tests</h1>
+  <p class="intro">
+    This page loads <code>js/chatbot-data.js</code> and <code>js/echo-engine.js</code>
+    directly and checks the knowledge base and question recognition. It works when
+    opened from the local folder; no server, build step, or network connection is needed.
+  </p>
+  <p id="summary" class="summary">Running tests...</p>
+  <div id="results"></div>
+
+  <script src="../js/chatbot-data.js"></script>
+  <script src="../js/echo-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var SUBJECT_TOPICS = {
+        mathematics: ["Algebra", "Geometry", "Calculus", "Trigonometry", "Statistics"],
+        physics: ["Mechanics", "Waves and Sound", "Electricity and Magnetism", "Optics", "Thermal Physics"],
+        chemistry: ["Atomic Structure", "Periodic Table", "Chemical Bonding", "Chemical Reactions", "Acids and Bases", "Organic Chemistry"],
+        biology: ["Cell Biology", "Genetics", "Human Anatomy", "Ecology", "Evolution", "Microbiology"],
+        technology: ["Computer Fundamentals", "Programming", "Web Development", "Digital Literacy", "Robotics", "Artificial Intelligence"]
+      };
+
+      var GROUP_LEADERS = [
+        "Yonael Tsegaye", "Eyoel Workayehu", "Mikiyas Neguse", "Yabsra Admasu",
+        "Sumeya Saeed", "Helen Yilma", "Dawit Getachew", "Kidus Tsegaye",
+        "Natnael Getachew"
+      ];
+
+      var RESOURCE_TITLES = [
+        "Algebra Basics", "Energy Skate Park", "Build an Atom",
+        "Intro to JS: Drawing & Animation"
+      ];
+
+      var EVENT_TITLES = [
+        "Mathematics Challenge", "Science Exhibition", "Coding Workshop",
+        "Reading and Writing Club", "Career Exploration Day",
+        "Environmental Awareness Activity"
+      ];
+
+      var CASES = [
+        /* Course category and alternative wording */
+        {
+          name: "Courses overview",
+          input: "What courses do you offer?",
+          type: "answer", intent: "intent:courses",
+          contains: ["Mathematics", "Physics", "Chemistry", "Biology", "Technology",
+                     "8 weeks", "7 weeks", "6 weeks", "not an official syllabus"],
+          expectLink: "courses.html"
+        },
+        {
+          name: "Courses alternative: subjects",
+          input: "What subjects can I study?",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects", "Mathematics"]
+        },
+        {
+          name: "Courses alternative: classes",
+          input: "Which classes are available?",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects", "Technology"]
+        },
+        {
+          name: "Courses alternative: what can I learn",
+          input: "What can I learn here?",
+          type: "answer", intent: "intent:courses",
+          contains: ["Let's Learn lists five subjects"]
+        },
+        {
+          name: "Courses case and punctuation",
+          input: "WHAT COURSES DO YOU OFFER???",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects"]
+        },
+        {
+          name: "Courses alternative: what do you teach",
+          input: "What do you teach?",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects"]
+        },
+
+        /* Five subjects and topics */
+        {
+          name: "Mathematics topics",
+          input: "What topics are in Mathematics?",
+          type: "answer", intent: "subject:mathematics",
+          contains: SUBJECT_TOPICS.mathematics.concat(["8 weeks", "not an official syllabus"]),
+          expectLink: "courses.html#mathematics"
+        },
+        {
+          name: "Mathematics alias",
+          input: "Do you have maths?",
+          type: "answer", intent: "subject:mathematics",
+          contains: ["Mathematics", "Algebra"]
+        },
+        {
+          name: "Physics topics",
+          input: "What topics are in Physics?",
+          type: "answer", intent: "subject:physics",
+          contains: SUBJECT_TOPICS.physics.concat(["8 weeks"]),
+          expectLink: "courses.html#physics"
+        },
+        {
+          name: "Chemistry topics",
+          input: "What topics are in Chemistry?",
+          type: "answer", intent: "subject:chemistry",
+          contains: SUBJECT_TOPICS.chemistry.concat(["7 weeks"]),
+          expectLink: "courses.html#chemistry"
+        },
+        {
+          name: "Biology topics",
+          input: "What topics are in Biology?",
+          type: "answer", intent: "subject:biology",
+          contains: SUBJECT_TOPICS.biology.concat(["7 weeks"]),
+          expectLink: "courses.html#biology"
+        },
+        {
+          name: "Biology topic keyword",
+          input: "What is genetics?",
+          type: "answer", intent: "subject:biology",
+          contains: ["Biology", "Genetics"]
+        },
+        {
+          name: "Technology topics",
+          input: "What topics are in Technology?",
+          type: "answer", intent: "subject:technology",
+          contains: SUBJECT_TOPICS.technology.concat(["6 weeks"]),
+          expectLink: "courses.html#technology"
+        },
+        {
+          name: "Technology topic keyword",
+          input: "What is robotics?",
+          type: "answer", intent: "subject:technology",
+          contains: ["Technology", "Robotics", "Artificial Intelligence"]
+        },
+        {
+          name: "Subject phrase",
+          input: "Tell me about Mathematics",
+          type: "answer", intent: "subject:mathematics",
+          contains: SUBJECT_TOPICS.mathematics
+        },
+        {
+          name: "Algebra topic",
+          input: "What is algebra?",
+          type: "answer", intent: "subject:mathematics",
+          contains: ["Algebra", "Geometry"]
+        },
+
+        /* Featured resources */
+        {
+          name: "Resources overview",
+          input: "What resources do you have?",
+          type: "answer", intent: "intent:resources",
+          contains: RESOURCE_TITLES.concat([
+            "Khan Academy", "PhET Interactive Simulations",
+            "no Biology-specific featured resource listed"
+          ]),
+          expectLink: "https://www.khanacademy.org/math/algebra-basics"
+        },
+        {
+          name: "Resources alt: PhET simulations",
+          input: "PhET simulations",
+          type: "answer", intent: "intent:resources",
+          contains: ["Build an Atom", "Energy Skate Park"]
+        },
+        {
+          name: "Resources alt: Khan Academy",
+          input: "Khan Academy resources",
+          type: "answer", intent: "intent:resources",
+          contains: ["Algebra Basics", "Intro to JS"]
+        },
+        {
+          name: "Algebra Basics resource",
+          input: "Tell me about Algebra Basics",
+          type: "answer", intent: "resource:algebra-basics",
+          contains: ["Khan Academy", "Beginner", "expressions, equations, and graphs"],
+          expectLink: "https://www.khanacademy.org/math/algebra-basics"
+        },
+        {
+          name: "Energy Skate Park resource",
+          input: "What is Energy Skate Park?",
+          type: "answer", intent: "resource:energy-skate-park",
+          contains: ["an intermediate-level", "PhET Interactive Simulations",
+                     "kinetic, potential, and thermal energy"],
+          expectLink: "https://phet.colorado.edu/en/simulations/energy-skate-park"
+        },
+        {
+          name: "Build an Atom resource",
+          input: "Build an Atom",
+          type: "answer", intent: "resource:build-an-atom",
+          contains: ["PhET Interactive Simulations", "Beginner",
+                     "protons, neutrons, and electrons"],
+          expectLink: "https://phet.colorado.edu/en/simulations/build-an-atom"
+        },
+        {
+          name: "Intro to JS resource",
+          input: "Intro to JS",
+          type: "answer", intent: "resource:intro-to-js",
+          contains: ["Khan Academy", "Beginner", "JavaScript", "drawing shapes"],
+          expectLink: "https://www.khanacademy.org/computing/computer-programming/programming"
+        },
+        {
+          name: "Physics resources",
+          input: "Physics resources",
+          type: "answer", intent: "resource:energy-skate-park",
+          contains: ["Energy Skate Park", "Physics"]
+        },
+        {
+          name: "Biology resources gap",
+          input: "Biology resources",
+          type: "answer", intent: "subject:biology",
+          contains: ["Biology", "no Biology-specific resource listed"]
+        },
+
+        /* Events */
+        {
+          name: "Events overview",
+          input: "What events are coming up?",
+          type: "answer", intent: "intent:events",
+          contains: EVENT_TITLES.concat([
+            "Friday, February 19, 2027",
+            "Saturday, March 6, 2027",
+            "Saturday, March 20, 2027",
+            "Thursday, April 8, 2027",
+            "Friday, April 23, 2027",
+            "Saturday, May 8, 2027",
+            "not confirmed school announcements"
+          ]),
+          expectLink: "events.html"
+        },
+        {
+          name: "Coding Workshop date",
+          input: "When is the Coding Workshop?",
+          type: "answer", intent: "event:coding-workshop",
+          contains: ["Saturday, March 20, 2027", "Technology",
+                     "Beginner workshop", "curiosity and patience are plenty"],
+          expectLink: "events.html"
+        },
+        {
+          name: "Science Exhibition details",
+          input: "Tell me about the Science Exhibition",
+          type: "answer", intent: "event:science-exhibition",
+          contains: ["Saturday, March 6, 2027", "STEM", "Hands-on showcase",
+                     "Hands-on mini experiments to try"],
+          expectLink: "events.html"
+        },
+        {
+          name: "Reading and Writing Club details",
+          input: "What happens at the Reading and Writing Club?",
+          type: "answer", intent: "event:reading-writing-club",
+          contains: ["Thursday, April 8, 2027", "Literacy", "Club meetup",
+                     "Quick creative writing prompts", "Bring a favorite book"],
+          expectLink: "events.html"
+        },
+        {
+          name: "Event location gap",
+          input: "Where is the Career Exploration Day?",
+          type: "answer", intent: "event:career-exploration-day",
+          contains: ["Friday, April 23, 2027", "Community",
+                     "The site does not list a location for this event."]
+        },
+        {
+          name: "Event registration path",
+          input: "How do I register for the Coding Workshop?",
+          type: "answer", intent: "event:coding-workshop",
+          contains: ["Register link", "does not send or save anything"],
+          expectLinks: ["events.html", "register.html"]
+        },
+        {
+          name: "Mathematics Challenge details",
+          input: "Mathematics Challenge",
+          type: "answer", intent: "event:mathematics-challenge",
+          contains: ["Friday, February 19, 2027", "Team challenge",
+                     "Warm-up number puzzles and logic games"],
+          expectLink: "events.html"
+        },
+        {
+          name: "Environmental Awareness details",
+          input: "Environmental Awareness Activity",
+          type: "answer", intent: "event:environmental-awareness-activity",
+          contains: ["Saturday, May 8, 2027", "Community",
+                     "sustainability ideas", "crafty mess"]
+        },
+        {
+          name: "Events are samples",
+          input: "Are the events real?",
+          type: "answer", intent: "faq:events-sample",
+          contains: ["not confirmed school announcements"]
+        },
+        {
+          name: "Event cost not listed",
+          input: "Are the events free?",
+          type: "answer", intent: "faq:event-cost",
+          contains: ["does not list ticket prices"]
+        },
+
+        /* Registration */
+        {
+          name: "Registration overview",
+          input: "How do I register?",
+          type: "answer", intent: "intent:registration",
+          contains: ["sample student registration form", "full name", "email address",
+                     "learning interest", "learning method", "difficulty level",
+                     "does not create a real account"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration required and optional fields",
+          input: "What information does the form ask for?",
+          type: "answer", intent: "intent:registration-details",
+          contains: ["Full name", "Email address", "Grade",
+                     "Grade 7 through Grade 12", "School name",
+                     "Technology and Programming", "Reading and Writing",
+                     "Artificial Intelligence", "Group discussions",
+                     "A mixture of different methods",
+                     "Beginner", "Intermediate", "Advanced", "A mix of levels"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration sample behavior",
+          input: "Is the form real?",
+          type: "answer", intent: "intent:registration-sample",
+          contains: ["sample educational project", "does not create a real account",
+                     "nothing was sent or saved"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration cost",
+          input: "Is registration free?",
+          type: "answer", intent: "faq:registration-cost",
+          contains: ["free to explore", "lists no fees", "sample"]
+        },
+        {
+          name: "Registration cost alternative wording",
+          input: "How much does it cost to register?",
+          type: "answer", intent: "faq:registration-cost",
+          contains: ["free to explore", "lists no fees"]
+        },
+        {
+          name: "Account question",
+          input: "Do I need an account?",
+          type: "answer", intent: "faq:account",
+          contains: ["No account is mentioned", "sample form"]
+        },
+        {
+          name: "Registration deadline gap",
+          input: "When is the registration deadline?",
+          type: "answer", intent: "faq:registration-deadline",
+          contains: ["does not list a registration deadline", "sample form"]
+        },
+        {
+          name: "Grade choices",
+          input: "What grades can register?",
+          type: "answer", intent: "faq:grades",
+          contains: ["Everyone belongs", "Grade 7 through Grade 12"]
+        },
+        {
+          name: "Learning methods",
+          input: "What learning methods can I choose?",
+          type: "answer", intent: "intent:registration-details",
+          contains: ["Reading and written materials", "Videos and visual explanations",
+                     "Practical activities and experiments", "Group discussions",
+                     "A mixture of different methods"]
+        },
+        {
+          name: "Interest choices",
+          input: "What interests can I choose?",
+          type: "answer", intent: "intent:registration-details",
+          contains: ["Mathematics", "Physics", "Chemistry", "Biology",
+                     "Technology and Programming", "Artificial Intelligence",
+                     "Reading and Writing", "Other"]
+        },
+        {
+          name: "Difficulty levels",
+          input: "What difficulty levels are there?",
+          type: "answer", intent: "intent:registration-details",
+          contains: ["Beginner", "Intermediate", "Advanced", "A mix of levels"]
+        },
+
+        /* General website information */
+        {
+          name: "About the site",
+          input: "What is Let's Learn?",
+          type: "answer", intent: "intent:about",
+          contains: ["free community learning hub", "Learning is better when we learn together",
+                     "Home", "Courses", "Events", "Register"],
+          expectLinks: ["index.html", "courses.html", "events.html", "register.html"]
+        },
+        {
+          name: "About with contraction and curly apostrophes",
+          input: "What\u2019s Let\u2019s Learn?",
+          type: "answer", intent: "intent:about",
+          contains: ["free community learning hub"]
+        },
+        {
+          name: "About with extra whitespace",
+          input: "WHAT   IS   LET'S   LEARN???",
+          type: "answer", intent: "intent:about",
+          contains: ["free community learning hub"]
+        },
+        {
+          name: "Navigation overview",
+          input: "What pages are on this site?",
+          type: "answer", intent: "intent:navigation",
+          contains: ["index.html", "courses.html", "events.html", "register.html",
+                     "Home", "Courses", "Events", "Register"]
+        },
+        {
+          name: "Find courses page",
+          input: "Where is the courses page?",
+          type: "answer", intent: "intent:navigation",
+          contains: ["courses.html"]
+        },
+        {
+          name: "Find register page",
+          input: "Where can I find the register page?",
+          type: "answer", intent: "intent:navigation",
+          contains: ["register.html"]
+        },
+        {
+          name: "Group leaders",
+          input: "Who are the Group Leaders?",
+          type: "answer", intent: "faq:group-leaders",
+          contains: GROUP_LEADERS,
+          expectLink: "index.html"
+        },
+        {
+          name: "Free site",
+          input: "Is it free?",
+          type: "answer", intent: "faq:free",
+          contains: ["Yes", "Free to explore", "lists no prices, fees, or paid plans"]
+        },
+        {
+          name: "Free site alternative wording",
+          input: "What's the cost?",
+          type: "answer", intent: "faq:free",
+          contains: ["free to explore", "lists no prices"]
+        },
+        {
+          name: "ECHO identity",
+          input: "Who are you?",
+          type: "answer", intent: "intent:help",
+          contains: ["Educational Companion for Help & Orientation",
+                     "not a generative AI", "courses and topics", "sample events"]
+        },
+        {
+          name: "ECHO capabilities",
+          input: "What can you help with?",
+          type: "answer", intent: "intent:help",
+          contains: ["courses and topics", "featured resources", "registration", "navigation"]
+        },
+        {
+          name: "ECHO full name",
+          input: "What does ECHO stand for?",
+          type: "answer", intent: "intent:help",
+          contains: ["Educational Companion for Help & Orientation"]
+        },
+        {
+          name: "ECHO is not generative AI",
+          input: "Are you an AI?",
+          type: "answer", intent: "faq:are-you-ai",
+          contains: ["not a generative AI or a person", "Let's Learn site content"]
+        },
+        {
+          name: "Homework boundary",
+          input: "Can you do my homework?",
+          type: "answer", intent: "faq:homework",
+          contains: ["will not write answers for you"]
+        },
+        {
+          name: "Class location gap",
+          input: "Where are classes held?",
+          type: "answer", intent: "faq:location",
+          contains: ["does not say where classes meet", "in person or online"]
+        },
+        {
+          name: "Online classes question",
+          input: "Are classes online?",
+          type: "answer", intent: "faq:location",
+          contains: ["does not say where classes meet", "in person or online"]
+        },
+        {
+          name: "Course schedule gap",
+          input: "When do courses start?",
+          type: "answer", intent: "faq:course-schedule",
+          contains: ["does not list start dates", "Mathematics 8 weeks",
+                     "Technology 6 weeks"]
+        },
+        {
+          name: "Class cost alternative",
+          input: "How much do classes cost?",
+          type: "answer", intent: "faq:free",
+          contains: ["free to explore", "lists no prices"]
+        },
+        {
+          name: "Contact gap",
+          input: "How can I contact Let's Learn?",
+          type: "answer", intent: "faq:contact",
+          contains: ["do not list a contact email, phone number, or address"]
+        },
+        {
+          name: "Science course gap",
+          input: "Do you have a Science course?",
+          type: "answer", intent: "faq:science",
+          contains: ["no single Science course", "Physics, Chemistry, and Biology",
+                     "Science Exhibition"]
+        },
+        {
+          name: "English course gap",
+          input: "Do you have an English course?",
+          type: "answer", intent: "faq:reading-writing",
+          contains: ["do not include English or Reading and Writing",
+                     "Reading and Writing Club"]
+        },
+        {
+          name: "Certificates gap",
+          input: "Do you offer certificates?",
+          type: "answer", intent: "faq:certificates",
+          contains: ["does not mention certificates, diplomas, or completion awards"]
+        },
+
+        /* Empty input */
+        {
+          name: "Empty input",
+          input: "",
+          type: "empty", intent: "empty",
+          contains: ["Type a question about Let's Learn"]
+        },
+        {
+          name: "Whitespace input",
+          input: "   ",
+          type: "empty", intent: "empty",
+          contains: ["Type a question about Let's Learn"]
+        },
+        {
+          name: "Newline and tab input",
+          input: "\n\t  ",
+          type: "empty", intent: "empty",
+          contains: ["Type a question about Let's Learn"]
+        },
+
+        /* Unrecognized input */
+        {
+          name: "Unrecognized: capital of France",
+          input: "What is the capital of France?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood", "courses", "featured resources"]
+        },
+        {
+          name: "Unrecognized: joke",
+          input: "Tell me a joke",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: president",
+          input: "Who is the president?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: weather",
+          input: "What is the weather?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: private contact detail",
+          input: "What is the principal's email?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: creative writing task",
+          input: "Write a poem about space",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+
+        /* Ambiguous input */
+        {
+          name: "Ambiguous: two subjects",
+          input: "What about physics and chemistry?",
+          type: "clarification",
+          contains: ["Did you mean", "Physics course", "Chemistry course"],
+          optionLabels: ["Physics course", "Chemistry course"]
+        },
+        {
+          name: "Ambiguous: two events",
+          input: "Tell me about the science exhibition and the coding workshop",
+          type: "clarification",
+          contains: ["Did you mean", "Science Exhibition event", "Coding Workshop event"],
+          optionLabels: ["Science Exhibition event", "Coding Workshop event"]
+        },
+        {
+          name: "Ambiguous: energy",
+          input: "energy",
+          type: "clarification",
+          contains: ["Did you mean", "Energy Skate Park resource", "Physics course"],
+          optionLabels: ["Energy Skate Park resource", "Physics course"]
+        },
+        {
+          name: "Ambiguous: two resources",
+          input: "Algebra Basics and Build an Atom",
+          type: "clarification",
+          contains: ["Did you mean", "Algebra Basics resource", "Build an Atom resource"],
+          optionLabels: ["Algebra Basics resource", "Build an Atom resource"]
+        },
+        {
+          name: "Ambiguous: two subjects short",
+          input: "Biology and Chemistry",
+          type: "clarification",
+          contains: ["Did you mean", "Biology course", "Chemistry course"],
+          optionLabels: ["Biology course", "Chemistry course"]
+        },
+        {
+          name: "Ambiguous: subject and event",
+          input: "Tell me about Physics and the Science Exhibition",
+          type: "clarification",
+          contains: ["Did you mean", "Physics course", "Science Exhibition event"],
+          optionLabels: ["Physics course", "Science Exhibition event"]
+        },
+
+        /* Terse category queries */
+        {
+          name: "Terse courses",
+          input: "courses",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects"],
+          expectLink: "courses.html"
+        },
+        {
+          name: "Terse events",
+          input: "events",
+          type: "answer", intent: "intent:events",
+          contains: ["six sample events", "not confirmed school announcements"],
+          expectLink: "events.html"
+        },
+        {
+          name: "Terse resources",
+          input: "resources",
+          type: "answer", intent: "intent:resources",
+          contains: ["four featured free resources"],
+          expectLink: "courses.html#resources-title"
+        },
+        {
+          name: "Terse register",
+          input: "register",
+          type: "answer", intent: "intent:registration",
+          contains: ["sample student registration form"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Terse contact",
+          input: "contact",
+          type: "answer", intent: "faq:contact",
+          contains: ["do not list a contact email, phone number, or address"]
+        },
+        {
+          name: "Terse tuition",
+          input: "What is the tuition?",
+          type: "answer", intent: "faq:free",
+          contains: ["Free to explore", "lists no prices, fees"]
+        },
+
+        /* Added wording coverage */
+        {
+          name: "Courses: what classes are there",
+          input: "What classes are there?",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects"]
+        },
+        {
+          name: "Courses: what do you offer",
+          input: "What do you offer?",
+          type: "answer", intent: "intent:courses",
+          contains: ["five subjects"]
+        },
+        {
+          name: "Technology: learn coding",
+          input: "How do I learn coding?",
+          type: "answer", intent: "subject:technology",
+          contains: ["Technology", "6 weeks", "Programming", "Robotics"]
+        },
+        {
+          name: "Events: school events",
+          input: "What school events are there?",
+          type: "answer", intent: "intent:events",
+          contains: ["six sample events", "not confirmed school announcements"]
+        },
+        {
+          name: "Events: are there events this weekend",
+          input: "Are there events this weekend?",
+          type: "answer", intent: "intent:events",
+          contains: ["six sample events", "not confirmed school announcements"]
+        },
+        {
+          name: "Registration: sign up wording",
+          input: "How can I sign up?",
+          type: "answer", intent: "intent:registration",
+          contains: ["sample student registration form"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration: how can I register",
+          input: "How can I register?",
+          type: "answer", intent: "intent:registration",
+          contains: ["sample student registration form"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration: sign up for classes",
+          input: "How do I sign up for classes?",
+          type: "answer", intent: "intent:registration",
+          notContains: ["five subjects"],
+          contains: ["sample student registration form"],
+          expectLink: "register.html"
+        },
+        {
+          name: "Registration: join exact command",
+          input: "I want to join",
+          type: "answer", intent: "intent:registration",
+          contains: ["sample student registration form"]
+        },
+        {
+          name: "Help: terse command",
+          input: "Help",
+          type: "answer", intent: "intent:help",
+          contains: ["Educational Companion for Help & Orientation",
+                     "not a generative AI", "courses and topics"],
+          expectLinks: ["index.html", "courses.html"]
+        },
+        {
+          name: "Help: what is your name",
+          input: "What is your name?",
+          type: "answer", intent: "intent:help",
+          contains: ["ECHO stands for Educational Companion for Help & Orientation"]
+        },
+        {
+          name: "Help: can you help me exact",
+          input: "Can you help me?",
+          type: "answer", intent: "intent:help",
+          contains: ["not a generative AI"]
+        },
+        {
+          name: "Thanks: very much",
+          input: "Thank you very much!",
+          type: "answer", intent: "intent:thanks",
+          contains: ["You're welcome!"]
+        },
+        {
+          name: "Human question",
+          input: "Are you human?",
+          type: "answer", intent: "faq:are-you-ai",
+          contains: ["not a generative AI or a person"]
+        },
+        {
+          name: "Certificate question",
+          input: "Can I get a certificate?",
+          type: "answer", intent: "faq:certificates",
+          contains: ["does not mention certificates, diplomas, or completion awards"]
+        },
+
+        /* Additional unrecognized questions */
+        {
+          name: "Unrecognized: learn guitar",
+          input: "How do I learn to play guitar?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: study abroad",
+          input: "Can I study abroad?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: cooking",
+          input: "I want to learn how to cook",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: recipe website",
+          input: "Tell me about a good website for recipes",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: movies site",
+          input: "What is the best site to watch movies?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: dress code",
+          input: "What is the required dress code?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: basketball team",
+          input: "Do you have a basketball team?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: best teacher",
+          input: "Who is the best teacher?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: weekend activities",
+          input: "What activities should I do this weekend?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: buy a form",
+          input: "Where can I buy a form?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: tax form",
+          input: "How do I fill out a tax form?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: join a gym",
+          input: "How do I join a gym?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: Netflix sign-up",
+          input: "How do I sign up for Netflix?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: climate science",
+          input: "What is the science of climate change?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: photosynthesis",
+          input: "Explain photosynthesis",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: quadratic formula",
+          input: "What is the quadratic formula?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        },
+        {
+          name: "Unrecognized: page contents",
+          input: "What is on this page?",
+          type: "fallback", intent: "fallback",
+          contains: ["not sure I understood"]
+        }
+      ];
+
+      var failures = [];
+      var results = [];
+      var totalChecks = 0;
+      var passedChecks = 0;
+
+      function check(condition, message) {
+        totalChecks += 1;
+
+        if (condition) {
+          passedChecks += 1;
+          return true;
+        }
+
+        failures.push(message);
+        return false;
+      }
+
+      function containsText(haystack, needle) {
+        return String(haystack).toLowerCase().indexOf(String(needle).toLowerCase()) !== -1;
+      }
+
+      if (!window.ECHO || !window.ECHO_KNOWLEDGE) {
+        document.getElementById("summary").textContent =
+          "FAIL: scripts did not load. Check js/chatbot-data.js and js/echo-engine.js.";
+        document.getElementById("summary").className = "summary fail";
+        return;
+      }
+
+      CASES.forEach(function (testCase) {
+        var caseFailures = [];
+        var result;
+
+        try {
+          result = window.ECHO.ask(testCase.input, { debug: true });
+        } catch (error) {
+          result = { type: "exception", intent: "exception", answer: "", links: [], suggestions: [] };
+          caseFailures.push("Threw: " + error.name + ": " + error.message);
+        }
+
+        function caseCheck(condition, message) {
+          var ok = check(condition, testCase.name + " — " + message);
+          if (!ok) {
+            caseFailures.push(message);
+          }
+        }
+
+        caseCheck(typeof result.answer === "string" && result.answer.length > 0,
+          "answer should not be empty");
+
+        if (testCase.type) {
+          caseCheck(result.type === testCase.type,
+            "expected type " + testCase.type + ", got " + result.type);
+        }
+
+        if (testCase.intent) {
+          caseCheck(result.intent === testCase.intent,
+            "expected intent " + testCase.intent + ", got " + result.intent);
+        }
+
+        (testCase.contains || []).forEach(function (text) {
+          caseCheck(containsText(result.answer, text),
+            "answer should contain " + JSON.stringify(text));
+        });
+
+        (testCase.notContains || []).forEach(function (text) {
+          caseCheck(!containsText(result.answer, text),
+            "answer should not contain " + JSON.stringify(text));
+        });
+
+        var links = Array.isArray(result.links) ? result.links : [];
+        var linkUrls = links.map(function (link) { return link.url; });
+
+        if (testCase.expectLink) {
+          caseCheck(linkUrls.indexOf(testCase.expectLink) !== -1,
+            "links should include " + testCase.expectLink);
+        }
+
+        (testCase.expectLinks || []).forEach(function (url) {
+          caseCheck(linkUrls.indexOf(url) !== -1,
+            "links should include " + url);
+        });
+
+        caseCheck(new Set(linkUrls).size === linkUrls.length,
+          "links should not contain duplicate URLs");
+
+        var suggestions = Array.isArray(result.suggestions) ? result.suggestions : [];
+        caseCheck(suggestions.length > 0, "should include suggestions");
+        caseCheck(new Set(suggestions).size === suggestions.length,
+          "suggestions should not contain duplicates");
+
+        var options = Array.isArray(result.options) ? result.options : [];
+
+        if (testCase.type === "clarification") {
+          caseCheck(options.length === 2, "clarification should offer two options");
+
+          (testCase.optionLabels || []).forEach(function (label) {
+            caseCheck(options.some(function (option) { return option.label === label; }),
+              "options should include " + label);
+          });
+
+          options.forEach(function (option) {
+            var followUp = window.ECHO.ask(option.query);
+            caseCheck(followUp.type === "answer" &&
+              typeof followUp.answer === "string" && followUp.answer.length > 0,
+              "option query should resolve: " + option.query);
+          });
+        }
+
+        results.push({
+          name: testCase.name,
+          input: testCase.input,
+          type: result.type,
+          intent: result.intent,
+          score: result.score,
+          passed: caseFailures.length === 0,
+          failures: caseFailures
+        });
+      });
+
+      var failedCases = results.filter(function (item) { return !item.passed; });
+      var passedCases = results.length - failedCases.length;
+      var summary = document.getElementById("summary");
+
+      summary.textContent =
+        (failedCases.length === 0 ? "PASS" : "FAIL") + " — " +
+        passedCases + "/" + results.length + " cases passed; " +
+        passedChecks + "/" + totalChecks + " checks passed.";
+      summary.className = "summary " + (failedCases.length === 0 ? "pass" : "fail");
+
+      var container = document.getElementById("results");
+      var table = document.createElement("table");
+      var thead = document.createElement("thead");
+      var headRow = document.createElement("tr");
+
+      ["Result", "Test", "Input", "Type", "Intent", "Details"].forEach(function (label) {
+        var th = document.createElement("th");
+        th.textContent = label;
+        headRow.appendChild(th);
+      });
+
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      var tbody = document.createElement("tbody");
+
+      results.forEach(function (item) {
+        var row = document.createElement("tr");
+
+        var status = document.createElement("td");
+        status.textContent = item.passed ? "PASS" : "FAIL";
+        status.className = item.passed ? "status-pass" : "status-fail";
+        row.appendChild(status);
+
+        var name = document.createElement("td");
+        name.textContent = item.name;
+        row.appendChild(name);
+
+        var input = document.createElement("td");
+        input.textContent = item.input;
+        row.appendChild(input);
+
+        var type = document.createElement("td");
+        type.textContent = item.type;
+        row.appendChild(type);
+
+        var intent = document.createElement("td");
+        intent.textContent = item.intent;
+        row.appendChild(intent);
+
+        var details = document.createElement("td");
+        if (item.failures.length) {
+          var list = document.createElement("ul");
+          list.className = "failures";
+          item.failures.forEach(function (message) {
+            var li = document.createElement("li");
+            li.textContent = message;
+            list.appendChild(li);
+          });
+          details.appendChild(list);
+        } else {
+          details.textContent = "score " + item.score;
+        }
+        row.appendChild(details);
+
+        tbody.appendChild(row);
+      });
+
+      table.appendChild(tbody);
+      container.appendChild(table);
+
+      window.ECHO_TEST_RESULTS = {
+        totalCases: results.length,
+        passedCases: passedCases,
+        failedCases: failedCases.length,
+        totalChecks: totalChecks,
+        passedChecks: passedChecks,
+        failedChecks: totalChecks - passedChecks,
+        failures: failures,
+        results: results
+      };
+
+      if (window.console && console.log) {
+        console.log("ECHO test results:", window.ECHO_TEST_RESULTS);
+      }
+    })();
+  </script>
+</body>
+</html>

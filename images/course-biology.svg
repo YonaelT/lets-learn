@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="biology-title biology-desc">
+  <title id="biology-title">Biology</title>
+  <desc id="biology-desc">A leaf with veins, a cell, and a small sprout.</desc>
+  <defs>
+    <clipPath id="leaf-clip">
+      <path d="M160 18C110 34 74 72 70 124c-2 30 10 54 30 68 44-10 80-40 100-84 12-26 16-54 10-80-16-2-32-4-50-10Z"/>
+    </clipPath>
+  </defs>
+  <g stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="58" cy="54" r="30" fill="#F9A8B8"/>
+    <circle cx="58" cy="54" r="12" fill="#7B6CF6"/>
+    <circle cx="48" cy="46" r="4" fill="#FFFFFF" stroke-width="3"/>
+
+    <path d="M160 18C110 34 74 72 70 124c-2 30 10 54 30 68 44-10 80-40 100-84 12-26 16-54 10-80-16-2-32-4-50-10Z" fill="#FFFFFF"/>
+    <g clip-path="url(#leaf-clip)" fill="none" stroke-width="4">
+      <path d="M160 18C148 70 132 120 100 192"/>
+      <path d="M146 70 104 52"/>
+      <path d="M138 98 90 86"/>
+      <path d="M128 126 88 122"/>
+      <path d="M116 154 96 162"/>
+      <path d="M154 62 196 48"/>
+      <path d="M146 92 206 82"/>
+      <path d="M136 122 210 120"/>
+      <path d="M122 152 186 158"/>
+    </g>
+    <path d="M160 18C110 34 74 72 70 124c-2 30 10 54 30 68 44-10 80-40 100-84 12-26 16-54 10-80-16-2-32-4-50-10Z" fill="none"/>
+    <path d="M100 192c-4 10-8 16-14 20" fill="none" stroke-width="4"/>
+
+    <g transform="translate(252 168)">
+      <path d="M0 30V-2" fill="none" stroke-width="4"/>
+      <path d="M0 10c-18 0-28-10-30-24 16-2 28 6 30 24Z" fill="#FFE566"/>
+      <path d="M0 20c16 0 26-8 28-22-14-2-26 4-28 22Z" fill="#4ECDC4"/>
+    </g>
+
+    <path d="M286 30 290 46 306 50 290 54 286 70 282 54 266 50 282 46Z" fill="#FFE566"/>
+  </g>
+</svg>

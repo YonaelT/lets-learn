@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="chemistry-title chemistry-desc">
+  <title id="chemistry-title">Chemistry</title>
+  <desc id="chemistry-desc">A bubbling flask, a test tube, and a molecule.</desc>
+  <defs>
+    <clipPath id="flask-clip">
+      <path d="M144 40v40L100 158c-6 11 2 24 15 24h90c13 0 21-13 15-24l-44-78V40Z"/>
+    </clipPath>
+  </defs>
+  <g stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 62 82 48 92 76" fill="none" stroke-width="4"/>
+    <circle cx="54" cy="64" r="13" fill="#7B6CF6"/>
+    <circle cx="84" cy="46" r="10" fill="#FFE566"/>
+    <circle cx="94" cy="78" r="9" fill="#4ECDC4"/>
+
+    <path d="M144 40v40L100 158c-6 11 2 24 15 24h90c13 0 21-13 15-24l-44-78V40Z" fill="#FFFFFF"/>
+    <path d="M136 40h48" fill="none"/>
+    <path d="M84 152c18-8 38 8 58 0s38 8 58 0 18 0 28 0v42H84Z" fill="#4ECDC4" clip-path="url(#flask-clip)" stroke="none"/>
+    <path d="M84 152c18-8 38 8 58 0s38 8 58 0 18 0 28 0" fill="none" stroke-width="4" clip-path="url(#flask-clip)"/>
+    <g clip-path="url(#flask-clip)">
+      <circle cx="138" cy="170" r="7" fill="#FFFFFF" stroke-width="3"/>
+      <circle cx="168" cy="162" r="5" fill="#FFFFFF" stroke-width="3"/>
+      <circle cx="188" cy="176" r="8" fill="#FFFFFF" stroke-width="3"/>
+    </g>
+    <path d="M144 40v40L100 158c-6 11 2 24 15 24h90c13 0 21-13 15-24l-44-78V40Z" fill="none"/>
+
+    <g transform="rotate(10 264 100)">
+      <path d="M252 44v88c0 12 5 18 12 18s12-6 12-18V44" fill="#FFFFFF"/>
+      <path d="M250 44h28" fill="none"/>
+      <path d="M252 112v20c0 12 5 18 12 18s12-6 12-18v-20Z" fill="#FFE566" stroke="none"/>
+      <path d="M252 112c4 4 8 4 12 0s8-4 12 0" fill="none" stroke-width="4"/>
+      <path d="M252 44v88c0 12 5 18 12 18s12-6 12-18V44" fill="none"/>
+    </g>
+
+    <path d="M48 170 52 186 68 190 52 194 48 210 44 194 28 190 44 186Z" fill="#FFE566"/>
+  </g>
+</svg>

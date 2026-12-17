@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafadf">
+  <title>Events | Let's Learn</title>
+
+  <!-- Local Bootstrap 5.3.9 -->
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+  <!-- DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Shared project styles (loaded after Bootstrap) -->
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/echo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg site-navbar" aria-label="Main navigation">
+        <a class="navbar-brand brand-neo" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5Z"></path>
+              <path d="M12 6.5v13"></path>
+            </svg>
+          </span>
+          <span>Let's Learn</span>
+        </a>
+
+        <button class="navbar-toggler nav-toggle-neo" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="courses.html">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo active" aria-current="page" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn-neo btn-neo-coral nav-cta" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="events-page" aria-labelledby="events-title">
+      <svg class="events-deco events-deco--star" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#FFE566" stroke="#111111" stroke-width="2"></path>
+      </svg>
+      <svg class="events-deco events-deco--spark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#C4B5FD" stroke="#111111" stroke-width="2"></path>
+      </svg>
+
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-pink section-kicker">Events calendar</span>
+            <h1 id="events-title" class="section-title">
+              Learn, <span class="section-title__highlight">connect,</span> and explore.
+            </h1>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              This page features sample learning activities and community events —
+              from friendly challenges to hands-on workshops — where curious minds
+              can try new things, share ideas, and have fun.
+            </p>
+          </div>
+        </div>
+
+        <div class="events-notice" role="note">
+          <span class="events-notice__icon" aria-hidden="true">i</span>
+          <p>
+            <strong>Illustrative line-up.</strong> The events and dates below are
+            sample ideas for this page, not confirmed school announcements.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center event-grid">
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--yellow">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"></path>
+                    <path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11"></path>
+                    <path d="M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11"></path>
+                    <path d="M12 13v7"></path>
+                    <path d="M8.5 20h7"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">STEM</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-02-19">Friday, February 19, 2027</time>
+              </p>
+              <h2 class="event-card__title">Mathematics Challenge</h2>
+              <p class="event-card__text">
+                Puzzle through number games, logic rounds, and team challenges
+                that make math feel like play.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="mathematics-challenge" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Mathematics Challenge</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--coral">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M9 3h6"></path>
+                    <path d="M10 3v6.2l-4.7 7.6A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2-3.2L14 9.2V3"></path>
+                    <path d="M7.7 15h8.6"></path>
+                    <path d="M9.5 17.5h.01"></path>
+                    <path d="M13.5 17.5h.01"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">STEM</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-03-06">Saturday, March 6, 2027</time>
+              </p>
+              <h2 class="event-card__title">Science Exhibition</h2>
+              <p class="event-card__text">
+                Explore hands-on demos and mini experiments, then ask questions
+                and try a few investigations yourself.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="science-exhibition" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Science Exhibition</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--purple">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="m8 8-4 4 4 4"></path>
+                    <path d="m16 8 4 4-4 4"></path>
+                    <path d="m13.5 5-3 14"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">Technology</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-03-20">Saturday, March 20, 2027</time>
+              </p>
+              <h2 class="event-card__title">Coding Workshop</h2>
+              <p class="event-card__text">
+                Build a tiny interactive project from scratch while learning the
+                basics of code and creative problem-solving.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="coding-workshop" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Coding Workshop</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--pink">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M3.5 5.5c3.2-.8 6 .1 8.5 2.3 2.5-2.2 5.3-3.1 8.5-2.3v12c-3.2-.8-6 .1-8.5 2.3-2.5-2.2-5.3-3.1-8.5-2.3Z"></path>
+                    <path d="M12 7.8v12"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">Literacy</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-04-08">Thursday, April 8, 2027</time>
+              </p>
+              <h2 class="event-card__title">Reading and Writing Club</h2>
+              <p class="event-card__text">
+                Swap favorite stories, try quick writing prompts, and share ideas
+                in a warm, welcoming circle.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="reading-writing-club" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Reading and Writing Club</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--lavender">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 8h16v11H4V8Z"></path>
+                    <path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+                    <path d="M4 13h16"></path>
+                    <path d="M10.5 13v2h3v-2"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">Community</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-04-23">Friday, April 23, 2027</time>
+              </p>
+              <h2 class="event-card__title">Career Exploration Day</h2>
+              <p class="event-card__text">
+                Explore different paths through playful activities, mini
+                challenges, and conversations about your interests.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="career-exploration-day" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Career Exploration Day</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card-neo card-neo-interactive event-card event-card--teal">
+              <div class="event-card__top">
+                <span class="event-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M20 4C10.5 4 4 8.5 4 15a5 5 0 0 0 5 5c6.5 0 11-6.5 11-16Z"></path>
+                    <path d="M4.5 19.5C8 15 12 12 17 10"></path>
+                  </svg>
+                </span>
+                <span class="badge badge-neo event-card__badge">Community</span>
+              </div>
+              <p class="event-card__date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                  <path d="M8 3v4"></path>
+                  <path d="M16 3v4"></path>
+                  <path d="M3.5 10h17"></path>
+                </svg>
+                <time datetime="2027-05-08">Saturday, May 8, 2027</time>
+              </p>
+              <h2 class="event-card__title">Environmental Awareness Activity</h2>
+              <p class="event-card__text">
+                Team up on a hands-on project that turns everyday habits into
+                simple ways to care for the planet.
+              </p>
+              <button class="btn-neo event-card__button" type="button"
+                      data-bs-toggle="modal" data-bs-target="#eventDetailsModal"
+                      data-event-id="environmental-awareness-activity" aria-haspopup="dialog">
+                View details<span class="visually-hidden"> for Environmental Awareness Activity</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable event details modal (populated for the selected event) -->
+  <div class="modal fade" id="eventDetailsModal" tabindex="-1" role="dialog"
+       aria-labelledby="eventDetailsModalLabel" aria-describedby="eventModalOverview"
+       aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content event-modal event-modal--yellow">
+        <header class="modal-header event-modal__header">
+          <div class="event-modal__heading">
+            <span class="badge badge-neo event-modal__category" id="eventModalCategory">STEM</span>
+            <h2 class="modal-title event-modal__title" id="eventDetailsModalLabel">Mathematics Challenge</h2>
+          </div>
+          <button type="button" class="btn-close event-modal__close"
+                  data-bs-dismiss="modal" aria-label="Close event details"></button>
+        </header>
+
+        <div class="modal-body event-modal__body">
+          <div class="event-modal__date">
+            <span class="event-modal__date-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+                <path d="M8 3v4"></path>
+                <path d="M16 3v4"></path>
+                <path d="M3.5 10h17"></path>
+              </svg>
+            </span>
+            <span>
+              <span class="event-modal__date-label">Sample date</span>
+              <time id="eventModalDate" datetime="2027-02-19">Friday, February 19, 2027</time>
+            </span>
+          </div>
+
+          <p class="event-modal__overview" id="eventModalOverview">
+            Puzzle through number games, logic rounds, and team challenges that
+            make math feel like play.
+          </p>
+
+          <h3 class="event-modal__subtitle">What to expect</h3>
+          <ul class="event-modal__list" id="eventModalHighlights">
+            <li>Warm-up number puzzles and logic games</li>
+            <li>Collaborative team rounds with friendly challenges</li>
+            <li>A relaxed reflection to share strategies and ideas</li>
+          </ul>
+
+          <div class="event-modal__meta">
+            <span class="badge badge-neo event-modal__format" id="eventModalFormat">Team challenge</span>
+            <p class="event-modal__tip" id="eventModalTip">
+              No competition experience needed — just bring your curiosity and a pencil.
+            </p>
+          </div>
+
+          <p class="event-modal__note">
+            <span class="event-modal__note-icon" aria-hidden="true">i</span>
+            <span>
+              Sample event only — not a confirmed school announcement. Dates and
+              activities are illustrative.
+            </span>
+          </p>
+        </div>
+
+        <div class="modal-footer event-modal__footer">
+          <a class="btn-neo btn-neo-coral event-modal__action" href="register.html">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Bootstrap bundle (includes Popper) -->
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/chatbot-data.js"></script>
+  <script src="js/echo-engine.js"></script>
+  <script src="js/echo-ui.js"></script>
+</body>
+</html>

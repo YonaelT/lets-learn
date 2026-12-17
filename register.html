@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafadf">
+  <title>Register | Let's Learn</title>
+
+  <!-- Local Bootstrap 5.3.9 -->
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css">
+
+  <!-- DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Shared project styles (loaded after Bootstrap) -->
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/echo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg site-navbar" aria-label="Main navigation">
+        <a class="navbar-brand brand-neo" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12 6.5C10.2 5.2 7.6 4.7 4 5v13c3.6-.3 6.2.2 8 1.5 1.8-1.3 4.4-1.8 8-1.5V5c-3.6-.3-6.2.2-8 1.5Z"></path>
+              <path d="M12 6.5v13"></path>
+            </svg>
+          </span>
+          <span>Let's Learn</span>
+        </a>
+
+        <button class="navbar-toggler nav-toggle-neo" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="courses.html">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-neo" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn-neo btn-neo-coral nav-cta" aria-current="page" href="register.html">Register</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <section class="register-page" aria-labelledby="register-title">
+      <svg class="register-deco register-deco--star" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#FFE566" stroke="#111111" stroke-width="2"></path>
+      </svg>
+      <svg class="register-deco register-deco--spark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 1.5 19 13 30.5 16 19 19 16 30.5 13 19 1.5 16 13 13Z" fill="#C4B5FD" stroke="#111111" stroke-width="2"></path>
+      </svg>
+
+      <div class="container">
+        <div class="row align-items-end g-4 section-heading">
+          <div class="col-lg-7">
+            <span class="pill-neo pill-neo-yellow section-kicker">Student registration</span>
+            <h1 id="register-title" class="section-title">
+              Let's get to <span class="section-title__highlight">know you!</span>
+            </h1>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-intro">
+              Share what you enjoy learning and how you like to learn best.
+              There are no wrong answers — just tell us a little about yourself.
+            </p>
+          </div>
+        </div>
+
+        <div class="register-shell">
+          <p class="register-required-note">
+            Fields marked with <span class="form-required" aria-hidden="true">*</span>
+            are required.
+          </p>
+
+          <form id="registrationForm" class="register-form needs-validation" novalidate>
+            <!-- Personal information -->
+            <section class="form-section form-section--personal" aria-labelledby="personal-heading">
+              <div class="form-section__header">
+                <span class="form-section__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <circle cx="12" cy="8" r="3.5"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="personal-heading" class="form-section__title">Personal information</h2>
+                  <p class="form-section__hint">A few basics so we know who's joining in.</p>
+                </div>
+              </div>
+
+              <div class="row g-3 g-md-4">
+                <div class="col-md-6">
+                  <div class="form-field">
+                    <label for="fullName" class="form-label form-label-neo">
+                      Full name <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                    </label>
+                    <input type="text" class="form-control" id="fullName" name="fullName"
+                           autocomplete="name" placeholder="e.g. Alex Johnson" pattern=".*\S.*"
+                           aria-describedby="fullNameFeedback" required>
+                    <div class="invalid-feedback" id="fullNameFeedback">Please enter your full name.</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-field">
+                    <label for="email" class="form-label form-label-neo">
+                      Email address <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email"
+                           autocomplete="email" inputmode="email" placeholder="you@example.com"
+                           aria-describedby="emailFeedback" required>
+                    <div class="invalid-feedback" id="emailFeedback">Please enter a valid email address.</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-field">
+                    <label for="grade" class="form-label form-label-neo">
+                      Grade <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                    </label>
+                    <select class="form-select" id="grade" name="grade" aria-describedby="gradeFeedback" required>
+                      <option value="" selected disabled>Choose your grade</option>
+                      <option value="Grade 7">Grade 7</option>
+                      <option value="Grade 8">Grade 8</option>
+                      <option value="Grade 9">Grade 9</option>
+                      <option value="Grade 10">Grade 10</option>
+                      <option value="Grade 11">Grade 11</option>
+                      <option value="Grade 12">Grade 12</option>
+                    </select>
+                    <div class="invalid-feedback" id="gradeFeedback">Please choose your grade.</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-field">
+                    <label for="school" class="form-label form-label-neo">
+                      School name <span class="form-optional">(optional)</span>
+                    </label>
+                    <input type="text" class="form-control" id="school" name="school"
+                           autocomplete="organization" placeholder="e.g. Maple Grove Secondary">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Learning interests -->
+            <section class="form-section form-section--interests" aria-labelledby="interests-heading">
+              <div class="form-section__header">
+                <span class="form-section__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 3.5 14 8.6l5.1 2-5.1 2L12 17.7l-2-5.1-5.1-2 5.1-2L12 3.5Z"></path>
+                    <path d="M18.5 15.5l.8 2.1 2.2.9-2.2.9-.8 2.1-.8-2.1-2.2-.9 2.2-.9.8-2.1Z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="interests-heading" class="form-section__title">Learning interests</h2>
+                  <p class="form-section__hint">Pick the subjects and topics that spark your curiosity.</p>
+                </div>
+              </div>
+
+              <fieldset class="form-group-neo form-group-neo--interests" id="interestsGroup"
+                        data-choice-group aria-describedby="interestsHelp interestsFeedback">
+                <legend class="form-question">
+                  What are you interested in learning? <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                </legend>
+                <p class="form-question-hint" id="interestsHelp">Choose at least one — select as many as you like.</p>
+
+                <div class="row g-2 g-sm-3">
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-mathematics" value="Mathematics">
+                      <label class="form-check-label" for="interest-mathematics">Mathematics</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-physics" value="Physics">
+                      <label class="form-check-label" for="interest-physics">Physics</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-chemistry" value="Chemistry">
+                      <label class="form-check-label" for="interest-chemistry">Chemistry</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-biology" value="Biology">
+                      <label class="form-check-label" for="interest-biology">Biology</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-technology" value="Technology and Programming">
+                      <label class="form-check-label" for="interest-technology">Technology and Programming</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-ai" value="Artificial Intelligence">
+                      <label class="form-check-label" for="interest-ai">Artificial Intelligence</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-reading-writing" value="Reading and Writing">
+                      <label class="form-check-label" for="interest-reading-writing">Reading and Writing</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="checkbox" name="interests" id="interest-other" value="Other">
+                      <label class="form-check-label" for="interest-other">Other</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="invalid-feedback" id="interestsFeedback">
+                  Choose at least one interest to continue.
+                </div>
+              </fieldset>
+            </section>
+
+            <!-- Learning preferences -->
+            <section class="form-section form-section--preferences" aria-labelledby="preferences-heading">
+              <div class="form-section__header">
+                <span class="form-section__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 7h9"></path>
+                    <path d="M17 7h3"></path>
+                    <circle cx="15" cy="7" r="2"></circle>
+                    <path d="M4 17h3"></path>
+                    <path d="M11 17h9"></path>
+                    <circle cx="9" cy="17" r="2"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="preferences-heading" class="form-section__title">Learning preferences</h2>
+                  <p class="form-section__hint">Tell us how you like to learn best — there's no right or wrong way.</p>
+                </div>
+              </div>
+
+              <fieldset class="form-group-neo form-group-neo--method" data-choice-group aria-describedby="methodFeedback">
+                <legend class="form-question">
+                  How do you prefer to learn? <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                </legend>
+
+                <div class="row g-2 g-sm-3">
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="learningMethod" id="method-reading" value="Reading and written materials" required>
+                      <label class="form-check-label" for="method-reading">Reading and written materials</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="learningMethod" id="method-videos" value="Videos and visual explanations" required>
+                      <label class="form-check-label" for="method-videos">Videos and visual explanations</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="learningMethod" id="method-practical" value="Practical activities and experiments" required>
+                      <label class="form-check-label" for="method-practical">Practical activities and experiments</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="learningMethod" id="method-group" value="Group discussions" required>
+                      <label class="form-check-label" for="method-group">Group discussions</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="learningMethod" id="method-mixture" value="A mixture of different methods" required>
+                      <label class="form-check-label" for="method-mixture">A mixture of different methods</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="invalid-feedback" id="methodFeedback">
+                  Please choose how you prefer to learn.
+                </div>
+              </fieldset>
+
+              <fieldset class="form-group-neo form-group-neo--level" data-choice-group aria-describedby="levelFeedback">
+                <legend class="form-question">
+                  What difficulty level do you prefer? <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden"> (required)</span>
+                </legend>
+
+                <div class="row g-2 g-sm-3">
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="difficultyLevel" id="level-beginner" value="Beginner" required>
+                      <label class="form-check-label" for="level-beginner">Beginner</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="difficultyLevel" id="level-intermediate" value="Intermediate" required>
+                      <label class="form-check-label" for="level-intermediate">Intermediate</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="difficultyLevel" id="level-advanced" value="Advanced" required>
+                      <label class="form-check-label" for="level-advanced">Advanced</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check choice-option">
+                      <input class="form-check-input" type="radio" name="difficultyLevel" id="level-mix" value="A mix of levels" required>
+                      <label class="form-check-label" for="level-mix">A mix of levels</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="invalid-feedback" id="levelFeedback">
+                  Please choose a difficulty level.
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="exploreMore" class="form-label form-label-neo">
+                  What would you like to explore more? <span class="form-optional">(optional)</span>
+                </label>
+                <input type="text" class="form-control" id="exploreMore" name="exploreMore"
+                       maxlength="120" placeholder="e.g. robotics or creative writing"
+                       aria-describedby="exploreMoreHelp">
+                <p class="form-hint" id="exploreMoreHelp">Share a topic, skill, or question you're curious about.</p>
+              </div>
+            </section>
+
+            <!-- Additional information -->
+            <section class="form-section form-section--additional" aria-labelledby="additional-heading">
+              <div class="form-section__header">
+                <span class="form-section__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path>
+                    <path d="M8 10h8"></path>
+                    <path d="M8 13.5h5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="additional-heading" class="form-section__title">Additional information</h2>
+                  <p class="form-section__hint">Anything else you'd like us to know? This part is optional.</p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="additionalInfo" class="form-label form-label-neo">
+                  Anything else you'd like us to know? <span class="form-optional">(optional)</span>
+                </label>
+                <textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="4"
+                          maxlength="500" placeholder="Share a note, a question, or something that helps you learn best."
+                          aria-describedby="additionalInfoHelp"></textarea>
+                <p class="form-hint" id="additionalInfoHelp">Totally optional — share as much or as little as you like.</p>
+              </div>
+            </section>
+
+            <!-- Submission -->
+            <section class="form-section form-section--submit" aria-labelledby="submit-heading">
+              <div class="form-section__header">
+                <span class="form-section__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M20 4 9.5 14.5"></path>
+                    <path d="m20 4-6.5 16-4-7.5L2 8.5 20 4Z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="submit-heading" class="form-section__title">Ready to submit?</h2>
+                  <p class="form-section__hint">Check your answers above, then try out the sample form.</p>
+                </div>
+              </div>
+
+              <div class="register-sample-note" role="note">
+                <span class="register-sample-note__icon" aria-hidden="true">i</span>
+                <p>
+                  <strong>Sample educational project.</strong> Submitting this form
+                  does not create a real account or send your information to a school.
+                  It is just here to practice a friendly registration form.
+                </p>
+              </div>
+
+              <button type="submit" class="btn-neo btn-neo-coral register-submit__button">
+                Submit Registration
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+
+              <div class="register-success" id="registrationSuccess" role="status" tabindex="-1" hidden>
+                <span class="register-success__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Your answers look complete!</strong>
+                  <p>Thanks for trying out the form. This is a sample project, so nothing was sent or saved.</p>
+                </div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Local Bootstrap bundle (includes Popper) -->
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/chatbot-data.js"></script>
+  <script src="js/echo-engine.js"></script>
+  <script src="js/echo-ui.js"></script>
+</body>
+</html>
